@@ -27,34 +27,44 @@ import "./App.css";
 // ============================================
 
 const themeStyles = {
+  // DARK BLUE THEME
   dark: {
-    "--bg": "#090e0c",
-    "--surface": "#101814",
-    "--card": "#131e18",
-    "--nav-bg": "rgba(9, 14, 12, 0.88)",
-    "--text": "#f0f5f1",
-    "--muted": "#91a198",
-    "--accent": "#50d69a",
-    "--accent-soft": "rgba(80, 214, 154, 0.12)",
-    "--border": "rgba(164, 196, 176, 0.13)",
-    "--glow": "rgba(80, 214, 154, 0.2)",
-    "--danger": "#ef7184",
-    "--shadow": "0 20px 60px rgba(0,0,0,.22)"
+    "--bg": "#071525",
+    "--surface": "#0D2035",
+    "--card": "#122A43",
+    "--nav-bg": "rgba(7, 21, 37, 0.92)",
+
+    "--text": "#F0F7FF",
+    "--muted": "#9CB4CC",
+
+    "--accent": "#45A9E8",
+    "--accent-soft": "rgba(69, 169, 232, 0.14)",
+
+    "--border": "rgba(143, 190, 226, 0.15)",
+    "--glow": "rgba(69, 169, 232, 0.22)",
+
+    "--danger": "#FF7185",
+    "--shadow": "0 20px 60px rgba(0, 0, 0, 0.28)"
   },
 
+  // LIGHT BLUE THEME
   green: {
-    "--bg": "#eaf5ed",
-    "--surface": "#f4faf5",
-    "--card": "#ffffff",
-    "--nav-bg": "rgba(234, 245, 237, 0.9)",
-    "--text": "#153b2a",
-    "--muted": "#688675",
-    "--accent": "#168c55",
-    "--accent-soft": "rgba(22, 140, 85, 0.11)",
-    "--border": "rgba(26, 100, 61, 0.15)",
-    "--glow": "rgba(22, 140, 85, 0.16)",
-    "--danger": "#d9576c",
-    "--shadow": "0 20px 60px rgba(25,70,43,.09)"
+    "--bg": "#EFF8FF",
+    "--surface": "#F7FBFF",
+    "--card": "#FFFFFF",
+    "--nav-bg": "rgba(239, 248, 255, 0.94)",
+
+    "--text": "#123452",
+    "--muted": "#66839D",
+
+    "--accent": "#238BD0",
+    "--accent-soft": "rgba(35, 139, 208, 0.11)",
+
+    "--border": "rgba(48, 120, 177, 0.15)",
+    "--glow": "rgba(69, 169, 232, 0.17)",
+
+    "--danger": "#D95770",
+    "--shadow": "0 20px 60px rgba(36, 93, 135, 0.09)"
   }
 };
 
@@ -89,7 +99,10 @@ function AnimatedRoutes() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -8 }}
-        transition={{ duration: 0.25, ease: "easeOut" }}
+        transition={{
+          duration: 0.25,
+          ease: "easeOut"
+        }}
       >
         <Routes location={location}>
           <Route path="/" element={<Home />} />
@@ -114,9 +127,19 @@ function WebsiteLayout() {
 
   const currentTheme = themeStyles[theme] || themeStyles.dark;
 
+  // Keep the theme name used by existing ThemeSwitcher.
+  // "green" now represents the light blue theme.
+  const themeClass = theme === "green" ? "light-blue" : "dark-blue";
+
+  useEffect(() => {
+    document.documentElement.style.background = currentTheme["--bg"];
+    document.documentElement.style.colorScheme =
+      theme === "green" ? "light" : "dark";
+  }, [theme, currentTheme]);
+
   return (
     <div
-      className={`dentora-app dentora-theme-${theme}`}
+      className={`dentora-app dentora-theme-${theme} dentora-${themeClass}`}
       style={currentTheme}
     >
       <style>{`
@@ -157,7 +180,7 @@ function WebsiteLayout() {
 
         ::selection {
           background: var(--accent);
-          color: #07170f;
+          color: #071525;
         }
 
         ::-webkit-scrollbar {
@@ -171,6 +194,10 @@ function WebsiteLayout() {
         ::-webkit-scrollbar-thumb {
           border-radius: 20px;
           background: var(--accent);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+          background: #238BD0;
         }
 
         .dentora-app {
@@ -202,6 +229,29 @@ function WebsiteLayout() {
           border-top-color: var(--accent);
           border-radius: 50%;
           animation: dentora-spin .8s linear infinite;
+        }
+
+        /* Global blue theme accents */
+
+        .dentora-app button:focus-visible,
+        .dentora-app a:focus-visible,
+        .dentora-app input:focus-visible,
+        .dentora-app select:focus-visible,
+        .dentora-app textarea:focus-visible {
+          outline: 2px solid var(--accent);
+          outline-offset: 3px;
+        }
+
+        .dentora-app button,
+        .dentora-app a,
+        .dentora-app input,
+        .dentora-app select,
+        .dentora-app textarea {
+          transition:
+            background-color .25s ease,
+            border-color .25s ease,
+            color .25s ease,
+            box-shadow .25s ease;
         }
 
         @keyframes dentora-spin {
